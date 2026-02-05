@@ -16,6 +16,12 @@ A Ranger-like file explorer for Obsidian with a three-column layout and vim keyb
 - **Menu improvements**: All action menus (marks, action pane, undo, sort) now show "SPACE to cancel" in their headers for clarity. `SPACE` can be used to close any overlay except fuzzy finder and filter modes (where it's needed for typing).
 - **Help overlay enhancement**: The help popup (`?`) has been enlarged for better readability with more comprehensive keybinding documentation.
 
+  
+<img width="2540" height="1384" alt="Screenshot_05-Feb_23-10-53_obsidian" src="https://github.com/user-attachments/assets/1cee20a2-c44a-4a11-bd4a-4df50e25865a" />
+
+
+
+
 ## Features
 
 - **Three-column Miller columns layout** - Parent directory, current directory, and preview pane
@@ -70,6 +76,8 @@ The fuzzy finder searches both files and folders in your vault. When you select:
 
 - **A file**: It opens in the editor and closes the ranger modal
 - **A folder**: It navigates to that folder in the ranger view (modal stays open)
+<img width="2540" height="1384" alt="Screenshot_05-Feb_23-09-27_obsidian" src="https://github.com/user-attachments/assets/881e8acc-70be-4a52-a5fa-3f772fbbc7a5" />
+
 
 ### Marks (Bookmarks)
 
@@ -79,6 +87,10 @@ The fuzzy finder searches both files and folders in your vault. When you select:
 | `'` + `[a-z]` | Jump to mark (e.g., `'a` jumps to mark 'a') |
 | `''` | Jump to previous directory |
 | `Esc` or `Space` | Close marks panel (when open) |
+
+
+<img width="2540" height="1384" alt="Screenshot_05-Feb_23-10-21_obsidian" src="https://github.com/user-attachments/assets/34c81d45-86ae-4a94-b261-aaf53be73b4e" />
+
 
 When you press `m` or `'`, a marks panel appears at the bottom showing:
 
@@ -161,6 +173,8 @@ Press `o` to open the sort pane:
 | `Esc` or `Space` | Close sort pane |
 
 The current sort mode is displayed in the status bar. Folders are always sorted first, then files according to the selected sort mode.
+
+<img width="2540" height="1384" alt="Screenshot_05-Feb_23-26-39_obsidian" src="https://github.com/user-attachments/assets/d7c5a8fb-3e7d-414f-bd82-bb848cfb7b87" />
 
 ### Rename
 
