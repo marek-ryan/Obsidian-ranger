@@ -1,0 +1,1055 @@
+/* Obsidian Ranger - Ranger-like file explorer */
+
+/* Modal container */
+.ranger-modal {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    background: var(--background-primary);
+    color: var(--text-normal);
+    font-family: var(--font-monospace);
+    font-size: 14px;
+}
+
+/* Breadcrumb */
+.ranger-breadcrumb {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--background-modifier-border);
+    background: var(--background-secondary);
+    font-size: 12px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ranger-breadcrumb span {
+    color: var(--text-muted);
+}
+
+.ranger-breadcrumb .ranger-breadcrumb-separator {
+    margin: 0 4px;
+    color: var(--text-faint);
+}
+
+/* Main columns container */
+.ranger-columns {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+    min-height: 0;
+    /* Stable layout - prevent shifts when child scrollbars appear */
+    position: relative;
+}
+
+/* Individual columns */
+.ranger-column {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-right: 1px solid var(--background-modifier-border);
+}
+
+.ranger-column:last-child {
+    border-right: none;
+}
+
+.ranger-column-parent {
+    width: 25%;
+    min-width: 150px;
+}
+
+.ranger-column-current {
+    width: 30%;
+    min-width: 180px;
+}
+
+.ranger-column-preview {
+    width: 45%;
+    flex: 1;
+}
+
+/* Column content */
+.ranger-column-content {
+    flex: 1;
+    overflow-y: scroll;
+    overflow-x: hidden;
+    scrollbar-gutter: stable;
+}
+
+/* File items */
+.ranger-item {
+    padding: 4px 12px;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ranger-item:hover {
+    background: var(--background-modifier-hover);
+}
+
+.ranger-item.selected {
+    background: var(--interactive-accent);
+    color: var(--text-on-accent);
+}
+
+.ranger-item.current-dir {
+    background: var(--background-modifier-active-hover);
+    font-weight: 600;
+}
+
+.ranger-item-icon {
+    opacity: 0.7;
+    flex-shrink: 0;
+    width: 16px;
+    text-align: center;
+}
+
+.ranger-item-name {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ranger-item-count {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-left: 8px;
+}
+
+.ranger-item.selected .ranger-item-count {
+    color: var(--text-on-accent);
+    opacity: 0.8;
+}
+
+/* Preview pane */
+.ranger-preview {
+    padding: 12px;
+    overflow-y: scroll;
+    overflow-x: hidden;
+    height: 100%;
+    background: var(--background-primary);
+    scrollbar-gutter: stable;
+}
+
+.ranger-preview-empty {
+    color: var(--text-muted);
+    font-style: italic;
+    text-align: center;
+    padding-top: 40px;
+}
+
+.ranger-preview-folder {
+    color: var(--text-muted);
+}
+
+.ranger-preview-folder-item {
+    padding: 2px 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ranger-preview-folder-icon {
+    opacity: 0.7;
+}
+
+.ranger-preview-image {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.ranger-preview-text {
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.ranger-preview-markdown {
+    font-family: var(--font-text);
+}
+
+.ranger-preview-error {
+    color: var(--text-error);
+    font-style: italic;
+}
+
+/* Filter bar */
+.ranger-filter-bar {
+    padding: 6px 12px;
+    background: var(--background-secondary);
+    border-top: 1px solid var(--background-modifier-border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ranger-filter-bar label {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.ranger-filter-bar input {
+    flex: 1;
+    background: var(--background-primary);
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 4px;
+    padding: 4px 8px;
+    color: var(--text-normal);
+    font-family: var(--font-monospace);
+    font-size: 13px;
+}
+
+.ranger-filter-bar input:focus {
+    outline: none;
+    border-color: var(--interactive-accent);
+}
+
+/* Marks panel */
+.ranger-marks-panel {
+    background: var(--background-secondary);
+    border-top: 1px solid var(--background-modifier-border);
+    max-height: 40%;
+    overflow-y: auto;
+}
+
+.ranger-marks-header {
+    padding: 8px 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.ranger-marks-list {
+    padding: 4px 0;
+}
+
+.ranger-mark-item {
+    display: flex;
+    padding: 4px 12px;
+    gap: 12px;
+}
+
+.ranger-mark-key {
+    font-weight: 600;
+    color: var(--interactive-accent);
+    width: 24px;
+}
+
+.ranger-mark-path {
+    color: var(--text-muted);
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Fuzzy finder */
+.ranger-fuzzy-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 60px;
+    z-index: 100;
+}
+
+.ranger-fuzzy-container {
+    width: 80%;
+    max-width: 600px;
+    background: var(--background-primary);
+    border-radius: 8px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    max-height: 70%;
+}
+
+.ranger-fuzzy-input-container {
+    padding: 12px;
+    border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.ranger-fuzzy-input {
+    width: 100%;
+    background: var(--background-secondary);
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 4px;
+    padding: 10px 12px;
+    color: var(--text-normal);
+    font-family: var(--font-monospace);
+    font-size: 14px;
+}
+
+.ranger-fuzzy-input:focus {
+    outline: none;
+    border-color: var(--interactive-accent);
+}
+
+.ranger-fuzzy-results {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.ranger-fuzzy-item {
+    padding: 8px 12px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.ranger-fuzzy-item:hover {
+    background: var(--background-modifier-hover);
+}
+
+.ranger-fuzzy-item.selected {
+    background: var(--interactive-accent);
+    color: var(--text-on-accent);
+}
+
+.ranger-fuzzy-item-name {
+    font-weight: 500;
+}
+
+.ranger-fuzzy-item-path {
+    font-size: 11px;
+    color: var(--text-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ranger-fuzzy-item.selected .ranger-fuzzy-item-path {
+    color: var(--text-on-accent);
+    opacity: 0.8;
+}
+
+.ranger-fuzzy-empty {
+    padding: 20px;
+    text-align: center;
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+.ranger-fuzzy-match {
+    color: var(--interactive-accent);
+    font-weight: 600;
+}
+
+.ranger-fuzzy-item.selected .ranger-fuzzy-match {
+    color: var(--text-on-accent);
+}
+
+/* Status bar */
+.ranger-status-bar {
+    padding: 4px 12px;
+    background: var(--background-secondary);
+    border-top: 1px solid var(--background-modifier-border);
+    font-size: 11px;
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+    /* Prevent status bar from shifting due to scrollbar changes */
+    flex-shrink: 0;
+    min-height: 24px;
+    box-sizing: border-box;
+}
+
+.ranger-status-left {
+    display: flex;
+    gap: 16px;
+}
+
+.ranger-status-right {
+    display: flex;
+    gap: 16px;
+}
+
+.ranger-visibility-indicator {
+    color: var(--text-accent);
+}
+
+/* Delete confirmation */
+.ranger-confirm-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+}
+
+.ranger-confirm-dialog {
+    background: var(--background-primary);
+    border-radius: 8px;
+    padding: 20px;
+    max-width: 400px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.ranger-confirm-title {
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: var(--text-error);
+}
+
+.ranger-confirm-message {
+    margin-bottom: 16px;
+    color: var(--text-normal);
+}
+
+.ranger-confirm-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.ranger-confirm-button {
+    padding: 6px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+    border: none;
+}
+
+.ranger-confirm-button-cancel {
+    background: var(--background-modifier-border);
+    color: var(--text-normal);
+}
+
+.ranger-confirm-button-cancel:hover {
+    background: var(--background-modifier-hover);
+}
+
+.ranger-confirm-button-delete {
+    background: var(--text-error);
+    color: white;
+}
+
+.ranger-confirm-button-delete:hover {
+    opacity: 0.9;
+}
+
+/* Command console */
+.ranger-command-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding-bottom: 60px;
+    z-index: 100;
+}
+
+.ranger-command-container {
+    width: 80%;
+    max-width: 600px;
+    background: var(--background-primary);
+    border-radius: 8px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+}
+
+.ranger-command-input-container {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    gap: 4px;
+}
+
+.ranger-command-prefix {
+    font-family: var(--font-monospace);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--interactive-accent);
+}
+
+.ranger-command-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--text-normal);
+    font-family: var(--font-monospace);
+    font-size: 16px;
+    padding: 0;
+}
+
+.ranger-command-input:focus {
+    outline: none;
+}
+
+.ranger-command-input::placeholder {
+    color: var(--text-faint);
+}
+
+/* Scrollbar styling */
+.ranger-column-content::-webkit-scrollbar,
+.ranger-preview::-webkit-scrollbar,
+.ranger-fuzzy-results::-webkit-scrollbar,
+.ranger-marks-panel::-webkit-scrollbar {
+    width: 8px;
+}
+
+.ranger-column-content::-webkit-scrollbar-track,
+.ranger-preview::-webkit-scrollbar-track,
+.ranger-fuzzy-results::-webkit-scrollbar-track,
+.ranger-marks-panel::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.ranger-column-content::-webkit-scrollbar-thumb,
+.ranger-preview::-webkit-scrollbar-thumb,
+.ranger-fuzzy-results::-webkit-scrollbar-thumb,
+.ranger-marks-panel::-webkit-scrollbar-thumb {
+    background: var(--background-modifier-border);
+    border-radius: 4px;
+}
+
+.ranger-column-content::-webkit-scrollbar-thumb:hover,
+.ranger-preview::-webkit-scrollbar-thumb:hover,
+.ranger-fuzzy-results::-webkit-scrollbar-thumb:hover,
+.ranger-marks-panel::-webkit-scrollbar-thumb:hover {
+    background: var(--background-modifier-border-hover);
+}
+
+/* Modal overrides */
+.modal.ranger-modal-container {
+    width: 90vw;
+    max-width: 1200px;
+    height: 80vh;
+    max-height: 800px;
+}
+
+.modal.ranger-modal-container .modal-content {
+    padding: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    /* Stable layout container */
+    overflow: hidden;
+}
+
+/* Trash recovery panel */
+.ranger-trash-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 60px;
+    z-index: 100;
+}
+
+.ranger-trash-container {
+    width: 80%;
+    max-width: 600px;
+    background: var(--background-primary);
+    border-radius: 8px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    max-height: 70%;
+}
+
+.ranger-trash-header {
+    padding: 12px 16px;
+    font-weight: 600;
+    color: var(--text-accent);
+    font-size: 14px;
+    border-bottom: 1px solid var(--background-modifier-border);
+    background: var(--background-secondary);
+}
+
+.ranger-trash-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px 0;
+}
+
+.ranger-trash-item {
+    display: flex;
+    padding: 6px 16px;
+    gap: 12px;
+    align-items: center;
+}
+
+.ranger-trash-item:hover {
+    background: var(--background-modifier-hover);
+}
+
+.ranger-trash-number {
+    font-weight: 600;
+    color: var(--interactive-accent);
+    min-width: 28px;
+    font-family: var(--font-monospace);
+}
+
+.ranger-trash-name {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--text-normal);
+}
+
+.ranger-trash-input-container {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    gap: 12px;
+    border-top: 1px solid var(--background-modifier-border);
+    background: var(--background-secondary);
+}
+
+.ranger-trash-prompt {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.ranger-trash-input {
+    flex: 1;
+    background: var(--background-primary);
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 4px;
+    padding: 6px 10px;
+    color: var(--text-normal);
+    font-family: var(--font-monospace);
+    font-size: 14px;
+    max-width: 80px;
+}
+
+.ranger-trash-input:focus {
+    outline: none;
+    border-color: var(--interactive-accent);
+}
+
+.ranger-trash-help {
+    padding: 8px 16px;
+    font-size: 11px;
+    color: var(--text-faint);
+    text-align: center;
+    border-top: 1px solid var(--background-modifier-border);
+}
+
+/* Action pane (d key menu) */
+.ranger-action-pane {
+    background: var(--background-secondary);
+    border-top: 1px solid var(--background-modifier-border);
+    max-height: 40%;
+    overflow-y: auto;
+}
+
+.ranger-action-title {
+    padding: 8px 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.ranger-action-list {
+    padding: 4px 0;
+}
+
+.ranger-action-item {
+    display: flex;
+    padding: 4px 12px;
+    gap: 12px;
+}
+
+.ranger-action-key {
+    font-weight: 600;
+    color: var(--interactive-accent);
+    width: 24px;
+}
+
+.ranger-action-label {
+    color: var(--text-muted);
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ranger-action-hint {
+    padding: 4px 12px 8px;
+    font-size: 11px;
+    color: var(--text-faint);
+}
+
+/* Selection highlighting (multi-select) */
+.ranger-item.ranger-selected {
+    background: var(--background-modifier-hover);
+    border-left: 3px solid var(--interactive-accent);
+    padding-left: 9px;
+}
+
+.ranger-item.ranger-selected.selected {
+    background: var(--interactive-accent);
+    border-left: 3px solid var(--text-on-accent);
+}
+
+/* Cut indicator (dimmed files) */
+.ranger-item.ranger-cut {
+    opacity: 0.5;
+}
+
+.ranger-item.ranger-cut .ranger-item-name {
+    text-decoration: line-through;
+}
+
+/* Status bar indicators */
+.ranger-selection-count {
+    color: var(--interactive-accent);
+    font-weight: 600;
+    margin-left: 8px;
+}
+
+.ranger-visual-indicator {
+    background: var(--text-accent);
+    color: var(--text-on-accent);
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-left: 8px;
+}
+
+.ranger-clipboard-indicator {
+    color: var(--text-accent);
+    font-weight: 500;
+    margin-right: 12px;
+}
+
+/* Undo pane (u key menu) */
+.ranger-undo-panel {
+    background: var(--background-secondary);
+    border-top: 1px solid var(--background-modifier-border);
+    max-height: 40%;
+    overflow-y: auto;
+}
+
+.ranger-undo-title {
+    padding: 8px 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.ranger-undo-item {
+    display: flex;
+    padding: 4px 12px;
+    gap: 12px;
+}
+
+.ranger-undo-key {
+    font-weight: 600;
+    color: var(--interactive-accent);
+    width: 24px;
+}
+
+.ranger-undo-label {
+    color: var(--text-muted);
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ranger-undo-hint {
+    padding: 4px 12px 8px;
+    font-size: 11px;
+    color: var(--text-faint);
+}
+
+/* Sort pane (o key menu) */
+.ranger-sort-panel {
+    background: var(--background-secondary);
+    border-top: 1px solid var(--background-modifier-border);
+    max-height: 40%;
+    overflow-y: auto;
+}
+
+.ranger-sort-title {
+    padding: 8px 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.ranger-sort-item {
+    display: flex;
+    padding: 4px 12px;
+    gap: 12px;
+}
+
+.ranger-sort-item.ranger-sort-active {
+    background: var(--background-modifier-hover);
+}
+
+.ranger-sort-item.ranger-sort-active .ranger-sort-key {
+    color: var(--text-accent);
+}
+
+.ranger-sort-item.ranger-sort-active .ranger-sort-label {
+    color: var(--text-normal);
+    font-weight: 600;
+}
+
+.ranger-sort-key {
+    font-weight: 600;
+    color: var(--interactive-accent);
+    width: 24px;
+}
+
+.ranger-sort-label {
+    color: var(--text-muted);
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ranger-sort-hint {
+    padding: 4px 12px 8px;
+    font-size: 11px;
+    color: var(--text-faint);
+}
+
+/* Sort indicator in status bar */
+.ranger-sort-indicator {
+    color: var(--text-muted);
+    margin-right: 12px;
+}
+
+/* Rename overlay */
+.ranger-rename-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+.ranger-rename-container {
+    width: 80%;
+    max-width: 500px;
+    background: var(--background-primary);
+    border-radius: 8px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    padding: 16px;
+}
+
+.ranger-rename-title {
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 12px;
+    color: var(--text-normal);
+}
+
+.ranger-rename-input-container {
+    margin-bottom: 8px;
+}
+
+.ranger-rename-input {
+    width: 100%;
+    background: var(--background-secondary);
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 4px;
+    padding: 10px 12px;
+    color: var(--text-normal);
+    font-family: var(--font-monospace);
+    font-size: 14px;
+}
+
+.ranger-rename-input:focus {
+    outline: none;
+    border-color: var(--interactive-accent);
+}
+
+.ranger-rename-hint {
+    font-size: 11px;
+    color: var(--text-faint);
+    text-align: center;
+}
+
+/* Help Floating Cheat Sheet (? key) - Centered Overlay */
+.ranger-help-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.ranger-help-cheatsheet {
+    max-width: 1300px;
+    max-height: 90vh;
+    background: var(--background-primary);
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 8px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-monospace);
+}
+
+.ranger-help-cheatsheet-header {
+    padding: 8px 12px;
+    background: var(--background-secondary);
+    border-bottom: 1px solid var(--background-modifier-border);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.ranger-help-cheatsheet-close {
+    font-size: 13px;
+    color: var(--text-faint);
+    font-style: italic;
+    font-weight: normal;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.ranger-help-cheatsheet-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    padding: 10px;
+    overflow-y: auto;
+    max-height: calc(90vh - 40px);
+}
+
+/* Individual help section */
+.ranger-help-section {
+    background: var(--background-secondary);
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 4px;
+    padding: 6px;
+}
+
+.ranger-help-section-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--interactive-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 5px;
+    padding-bottom: 3px;
+    border-bottom: 1px solid var(--background-modifier-border);
+}
+
+/* Help item (key + description) */
+.ranger-help-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 1px 0;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.ranger-help-key {
+    min-width: 35px;
+    max-width: 42px;
+    font-family: var(--font-monospace);
+    font-weight: 700;
+    font-size: 12px;
+    color: var(--text-accent);
+    background: var(--background-primary);
+    padding: 2px 4px;
+    border-radius: 2px;
+    border: 1px solid var(--background-modifier-border);
+    text-align: center;
+    flex-shrink: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ranger-help-desc {
+    color: var(--text-muted);
+    font-size: 13px;
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Responsive: smaller screens - use 4 columns */
+@media (max-width: 1400px) {
+    .ranger-help-cheatsheet-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* Responsive: very small screens - use 3 columns */
+@media (max-width: 1000px) {
+    .ranger-help-cheatsheet-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .ranger-help-cheatsheet {
+        max-width: 950px;
+    }
+}
