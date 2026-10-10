@@ -2,9 +2,9 @@
     "id": "obsidian-ranger",
     "name": "Ranger",
     "version": "2.0.0",
-    "minAppVersion": "2.0.0",
+    "minAppVersion": "1.4.0",
     "description": "A Ranger-like file explorer with three-column layout and vim keybindings",
-    "author": "Obsidian Ranger",
-    "authorUrl": "https://github.com/obsidian-ranger",
-    "isDesktopOnly": false
+    "author": "marek-ryan",
+    "authorUrl": "https://github.com/marek-ryan",
+    "isDesktopOnly": true
 }

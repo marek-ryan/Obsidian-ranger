@@ -1,11 +1,12 @@
 {
     "name": "obsidian-ranger",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "description": "A Ranger-like file explorer with three-column layout and vim keybindings",
     "main": "main.js",
     "scripts": {
         "dev": "node esbuild.config.mjs",
-        "build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production"
+        "build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
+        "deploy": "npm run build && node deploy.mjs"
     },
     "keywords": [
         "obsidian",
@@ -14,13 +15,13 @@
         "file-explorer",
         "vim"
     ],
-    "author": "Obsidian Ranger",
+    "author": "marek-ryan",
     "license": "MIT",
     "devDependencies": {
         "@types/node": "^18.0.0",
         "builtin-modules": "^3.3.0",
         "esbuild": "0.17.3",
-        "obsidian": "latest",
+        "obsidian": "1.11.4",
         "tslib": "2.4.0",
         "typescript": "4.7.4"
     }
