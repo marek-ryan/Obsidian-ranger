@@ -1240,65 +1240,17 @@ class RangerModal extends Modal {
             return;
         }
 
-        const fs = require('fs');
-        const path = require('path');
-
-        const trashPath = path.join(process.env.HOME || '', '.local/share/Trash');
-        const trashFilesPath = path.join(trashPath, 'files');
-        const trashInfoPath = path.join(trashPath, 'info');
-
-        // Ensure trash directories exist
-        try {
-            if (!fs.existsSync(trashFilesPath)) {
-                fs.mkdirSync(trashFilesPath, { recursive: true });
-            }
-            if (!fs.existsSync(trashInfoPath)) {
-                fs.mkdirSync(trashInfoPath, { recursive: true });
-            }
-        } catch (err) {
-            new Notice('Failed to create trash directories');
-            console.error('Trash directory error:', err);
-            return;
-        }
-
-        const basePath = (this.app.vault.adapter as any).basePath;
         let successCount = 0;
         let errorCount = 0;
 
         for (const file of files) {
-            const absolutePath = path.join(basePath, file.path);
-            const fileName = file.name;
-
-            // Generate unique trash filename
-            let trashFileName = fileName;
-            let counter = 1;
-            while (fs.existsSync(path.join(trashFilesPath, trashFileName))) {
-                const ext = fileName.includes('.') ? '.' + fileName.split('.').pop() : '';
-                const base = ext ? fileName.slice(0, -ext.length) : fileName;
-                trashFileName = `${base}.${counter}${ext}`;
-                counter++;
-            }
-
-            const trashFileDest = path.join(trashFilesPath, trashFileName);
-            const trashInfoDest = path.join(trashInfoPath, `${trashFileName}.trashinfo`);
-
-            // Create .trashinfo file
-            const deletionDate = new Date().toISOString().replace(/\.\d{3}Z$/, '');
-            const trashInfoContent = `[Trash Info]\nPath=${absolutePath}\nDeletionDate=${deletionDate}\n`;
-
             try {
-                // Write .trashinfo first
-                fs.writeFileSync(trashInfoDest, trashInfoContent);
-                // Move file to trash
-                fs.renameSync(absolutePath, trashFileDest);
+                // system=true uses the OS trash on every platform
+                await this.app.vault.trash(file, true);
                 successCount++;
             } catch (err) {
                 console.error('Trash error:', err);
                 errorCount++;
-                // Clean up .trashinfo if move failed
-                try {
-                    fs.unlinkSync(trashInfoDest);
-                } catch { }
             }
         }
 
