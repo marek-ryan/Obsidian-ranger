@@ -2,25 +2,7 @@
 
 A Ranger-like file explorer for Obsidian with a three-column layout and vim keybindings.
 
-## Recent Changes
-
-### Navigation Improvements
-
-- **'l' key behavior change**: The `l` key now **only navigates into folders** and no longer opens files. This makes navigation more predictable and consistent with Ranger.
-- **Enter key**: Press `Enter` (↵) to **open files** in the editor. `Enter` also works for navigating into folders.
-- **Arrow key support**: Full arrow key support added:
-  - `↑` = `k` (move up)
-  - `↓` = `j` (move down)
-  - `←` = `h` (go to parent directory)
-  - `→` = `l` (enter folder)
-- **Menu improvements**: All action menus (marks, action pane, undo, sort) now show "SPACE to cancel" in their headers for clarity. `SPACE` can be used to close any overlay except fuzzy finder and filter modes (where it's needed for typing).
-- **Help overlay enhancement**: The help popup (`?`) has been enlarged for better readability with more comprehensive keybinding documentation.
-
-  
-<img width="2540" height="1384" alt="Screenshot_05-Feb_23-10-53_obsidian" src="https://github.com/user-attachments/assets/1cee20a2-c44a-4a11-bd4a-4df50e25865a" />
-
-
-
+<img width="2540" height="1384" alt="Ranger with a markdown preview and the marks panel open" src="https://github.com/user-attachments/assets/34c81d45-86ae-4a94-b261-aaf53be73b4e" />
 
 ## Features
 
@@ -33,7 +15,7 @@ A Ranger-like file explorer for Obsidian with a three-column layout and vim keyb
 - **File operations** - Copy, cut, paste, rename, and delete files/folders
 - **Multi-file selection** - Select multiple files for batch operations
 - **Sorting options** - Sort by name, date added, date modified, or size
-- **System trash integration** - Deleted files go to system trash (recoverable)
+- **System trash integration** - Deleted files go to the OS trash (recoverable)
 
 ## Opening Ranger
 
@@ -51,7 +33,7 @@ You can also assign a custom hotkey in Obsidian Settings > Hotkeys.
 | `k` / `↑` | Move up in file list |
 | `h` / `←` | Go to parent directory |
 | `l` / `→` | Enter directory (folders only) |
-| `Enter` | Open file in editor / Enter directory |
+| `e` / `Enter` | Open file in editor / Enter directory |
 | `gg` | Go to first item |
 | `G` | Go to last item |
 | `gh` | Go to vault root |
@@ -76,7 +58,7 @@ The fuzzy finder searches both files and folders in your vault. When you select:
 
 - **A file**: It opens in the editor and closes the ranger modal
 - **A folder**: It navigates to that folder in the ranger view (modal stays open)
-<img width="2540" height="1384" alt="Screenshot_05-Feb_23-09-27_obsidian" src="https://github.com/user-attachments/assets/881e8acc-70be-4a52-a5fa-3f772fbbc7a5" />
+<img width="2540" height="1384" alt="Fuzzy finder searching the vault" src="https://github.com/user-attachments/assets/881e8acc-70be-4a52-a5fa-3f772fbbc7a5" />
 
 
 ### Marks (Bookmarks)
@@ -87,9 +69,6 @@ The fuzzy finder searches both files and folders in your vault. When you select:
 | `'` + `[a-z]` | Jump to mark (e.g., `'a` jumps to mark 'a') |
 | `''` | Jump to previous directory |
 | `Esc` or `Space` | Close marks panel (when open) |
-
-
-<img width="2540" height="1384" alt="Screenshot_05-Feb_23-10-21_obsidian" src="https://github.com/user-attachments/assets/34c81d45-86ae-4a94-b261-aaf53be73b4e" />
 
 
 When you press `m` or `'`, a marks panel appears at the bottom showing:
@@ -139,14 +118,14 @@ Press `d` to open the action pane with available operations:
 | Key | Action |
 |-----|--------|
 | `d` | Open action pane |
-| `t` | Move to system trash (~/.local/share/Trash/) |
+| `t` | Move to system trash |
 | `d` | Cut file(s) to clipboard |
 | `m` | Clear all marks (with confirmation) |
 | `Esc` or `Space` | Close action pane |
 
 #### System Trash
 
-Files moved to trash are placed in `~/.local/share/Trash/files/` with corresponding `.trashinfo` files in `~/.local/share/Trash/info/`. This allows recovery using your system's trash manager.
+Files go to the OS trash (Trash on Linux and macOS, Recycle Bin on Windows) and can be restored from there.
 
 ### Undo Operations
 
@@ -174,7 +153,7 @@ Press `o` to open the sort pane:
 
 The current sort mode is displayed in the status bar. Folders are always sorted first, then files according to the selected sort mode.
 
-<img width="2540" height="1384" alt="Screenshot_05-Feb_23-26-39_obsidian" src="https://github.com/user-attachments/assets/d7c5a8fb-3e7d-414f-bd82-bb848cfb7b87" />
+<img width="2540" height="1384" alt="Vault root in the three-column view, sorted by name" src="https://github.com/user-attachments/assets/d7c5a8fb-3e7d-414f-bd82-bb848cfb7b87" />
 
 ### Rename
 
@@ -222,6 +201,8 @@ The rename dialog pre-fills with the current name. For files, the name (without 
 
 Press `?` at any time to display a centered help overlay showing all available keyboard shortcuts organized by category. The overlay can be closed by pressing `?`, `Space`, `Esc`, or `q`.
 
+<img width="2540" height="1384" alt="Help overlay listing all keybindings" src="https://github.com/user-attachments/assets/1cee20a2-c44a-4a11-bd4a-4df50e25865a" />
+
 ## Interface
 
 ```
@@ -245,7 +226,7 @@ Press `?` at any time to display a centered help overlay showing all available k
 
 ### Columns
 
-- **Left column (25%)** - Parent directory contents, highlights current folder. When at root, shows "Obsidian Vault" as the vault root indicator.
+- **Left column (25%)** - Parent directory contents, highlights current folder. When at root, shows the vault name as the root indicator.
 - **Middle column (30%)** - Current directory contents with selection
 - **Right column (45%)** - Preview of selected item:
   - Files: Rendered content (markdown rendered, images displayed, text shown)
@@ -266,7 +247,7 @@ Press `?` at any time to display a centered help overlay showing all available k
 | **Move** | `j`/`k` or `↓`/`↑` | Down/Up |
 | **Move** | `h`/`←` | Parent |
 | **Move** | `l`/`→` | Enter folder |
-| **Move** | `Enter` | Open file/folder |
+| **Move** | `e`/`Enter` | Open file/folder |
 | **Move** | `gg`/`G` | First/Last |
 | **Search** | `/` | Fuzzy find |
 | **Filter** | `f` | Filter directory |
@@ -296,24 +277,19 @@ Press `?` at any time to display a centered help overlay showing all available k
 
 ## Installation
 
-### Manual Installation
+1. Download `main.js`, `manifest.json` and `styles.css` from the [latest release](https://github.com/marek-ryan/Obsidian-ranger/releases/latest)
+2. Put them in `<vault>/.obsidian/plugins/obsidian-ranger/`
+3. Reload Obsidian, turn on community plugins if needed, and enable "Ranger" in Settings > Community plugins
 
-1. Create folder: `.obsidian/plugins/obsidian-ranger/`
-2. Copy `main.js`, `manifest.json`, and `styles.css` to the folder
-3. Reload Obsidian
-4. Enable "Ranger" in Settings > Community Plugins
+Desktop only.
 
-### Development
+## Development
 
 ```bash
-# Install dependencies
 npm install
-
-# Development mode (watch for changes)
-npm run dev
-
-# Production build
-npm run build
+npm run dev       # watch mode
+npm run build     # type-check and production build
+OBSIDIAN_VAULT=~/path/to/vault npm run deploy   # build and copy into a vault
 ```
 
 ## Files
@@ -327,7 +303,23 @@ npm run build
 | `package.json` | NPM dependencies |
 | `tsconfig.json` | TypeScript configuration |
 | `esbuild.config.mjs` | Build configuration |
+| `deploy.mjs` | Copies the build into a vault |
+
+## Changelog
+
+### 2.0.0
+
+- **'l' key behavior change**: The `l` key now **only navigates into folders** and no longer opens files. This makes navigation more predictable and consistent with Ranger.
+- **Open key**: Press `e` or `Enter` (↵) to **open files** in the editor. Both keys also work for navigating into folders.
+- **Arrow key support**: Full arrow key support added:
+  - `↑` = `k` (move up)
+  - `↓` = `j` (move down)
+  - `←` = `h` (go to parent directory)
+  - `→` = `l` (enter folder)
+- **Menu improvements**: Action, undo and sort panes show a "Press key or SPACE to cancel" hint. `Space` closes the help, marks, action, undo and sort overlays (not fuzzy finder, filter, rename, command console or confirm dialogs).
+- **Help overlay enhancement**: The help popup (`?`) has been enlarged for better readability with more comprehensive keybinding documentation.
+- **System trash on every OS**: `d` then `t` moves files to the Trash or Recycle Bin through Obsidian, not only to the Linux freedesktop trash.
 
 ## License
 
-MIT
+MIT, see [LICENSE](LICENSE).
