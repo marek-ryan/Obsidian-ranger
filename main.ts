@@ -496,6 +496,7 @@ class RangerModal extends Modal {
                 e.preventDefault();
                 this.enterFolderOnly();
                 break;
+            case 'e':
             case 'Enter':
                 e.preventDefault();
                 this.enterOrOpen();
@@ -912,7 +913,7 @@ class RangerModal extends Modal {
             ['k/↑', 'Up'],
             ['h/←', 'Parent'],
             ['l/→', 'Folder'],
-            ['↵', 'Open'],
+            ['e/↵', 'Open'],
             ['gg', 'First'],
             ['G', 'Last'],
             ['gh', 'Root'],
@@ -1661,7 +1662,7 @@ class RangerModal extends Modal {
                 cls: 'ranger-item current-dir',
             });
             itemEl.createSpan({ cls: 'ranger-item-icon', text: '📁' });
-            itemEl.createSpan({ cls: 'ranger-item-name', text: 'Obsidian Vault' });
+            itemEl.createSpan({ cls: 'ranger-item-name', text: this.app.vault.getName() });
             // Clicking does nothing since we're already at root
             return;
         }
