@@ -6,20 +6,20 @@ A Ranger-like file explorer for Obsidian with a three-column layout and vim keyb
 
 ## Features
 
-- **Three-column Miller columns layout** - Parent directory, current directory, and preview pane
-- **Vim-style navigation** - Navigate with `h`, `j`, `k`, `l` keys
-- **Fuzzy finder** - Search across entire vault for files and folders with intelligent matching
-- **Directory marks/bookmarks** - Save and jump to frequently used locations
-- **File filtering** - Filter current directory or toggle file type visibility
-- **Markdown preview** - Rendered markdown preview for files
-- **File operations** - Copy, cut, paste, rename, and delete files/folders
-- **Multi-file selection** - Select multiple files for batch operations
-- **Sorting options** - Sort by name, date added, date modified, or size
-- **System trash integration** - Deleted files go to the OS trash (recoverable)
+- **Three-column layout** - Parent directory, current directory and a preview pane, Miller-columns style
+- **Vim-style navigation** - `h`, `j`, `k`, `l`, `gg` and `G`, plus the arrow keys
+- **Fuzzy finder** - Jump to any file or folder in the vault by typing part of its name or path, with name matches ranked first
+- **Directory marks** - Bookmark a folder with `m` plus a letter and jump back with `'`, kept across sessions
+- **File filtering** - Narrow the current directory as you type, or toggle between common file types and all files
+- **Markdown preview** - Rendered markdown and images in the right-hand column
+- **File operations** - Create, copy, cut, paste, rename and delete files and folders
+- **Multi-file selection** - Copy, cut or trash a whole selection in one go
+- **Sorting** - By name, date added, date modified or size
+- **System trash** - Deleted files go to the OS trash, so they can be restored
 
 ## Opening Ranger
 
-Use the command palette (`Ctrl/Cmd + P`) and search for **"Ranger: Open file explorer"**
+Use the command palette (`Ctrl/Cmd + P`) and search for **"Ranger: Open file explorer"**.
 
 You can also assign a custom hotkey in Obsidian Settings > Hotkeys.
 
@@ -38,14 +38,14 @@ You can also assign a custom hotkey in Obsidian Settings > Hotkeys.
 | `G` | Go to last item |
 | `gh` | Go to vault root |
 
-### Search & Filter
+### Search & filter
 
 | Key | Action |
 |-----|--------|
 | `f` | Filter current directory (type to filter, `Enter`/`Esc` to exit) |
 | `/` | Open fuzzy finder (search entire vault for files and folders) |
 
-#### Fuzzy Finder Controls
+#### Fuzzy finder controls
 
 | Key | Action |
 |-----|--------|
@@ -56,12 +56,12 @@ You can also assign a custom hotkey in Obsidian Settings > Hotkeys.
 
 The fuzzy finder searches both files and folders in your vault. When you select:
 
-- **A file**: It opens in the editor and closes the ranger modal
-- **A folder**: It navigates to that folder in the ranger view (modal stays open)
+- **A file**: It opens in the editor and closes the Ranger modal
+- **A folder**: It navigates to that folder in the Ranger view (modal stays open)
 <img width="2540" height="1384" alt="Fuzzy finder searching the vault" src="https://github.com/user-attachments/assets/881e8acc-70be-4a52-a5fa-3f772fbbc7a5" />
 
 
-### Marks (Bookmarks)
+### Marks (bookmarks)
 
 | Key | Action |
 |-----|--------|
@@ -74,22 +74,21 @@ The fuzzy finder searches both files and folders in your vault. When you select:
 When you press `m` or `'`, a marks panel appears at the bottom showing:
 
 - All your saved marks with their paths
-- Special `''` mark showing the previous directory
-- Marks panel size adjusts to the number of marks created
+- The special `''` mark for the previous directory
 
-Marks are persisted across sessions using localStorage.
+The panel resizes to fit the number of marks, and marks persist across sessions in localStorage.
 
-### File Visibility
+### File visibility
 
 | Key | Action |
 |-----|--------|
 | `zh` | Toggle file visibility filter |
 
-By default, only common file types are shown: `.md`, `.png`, `.jpg`, `.jpeg`, `.pdf`
+By default, only common file types are shown: `.md`, `.png`, `.jpg`, `.jpeg` and `.pdf`.
 
 Press `zh` to toggle showing all files in the vault.
 
-### File Selection
+### File selection
 
 | Key | Action |
 |-----|--------|
@@ -98,7 +97,7 @@ Press `zh` to toggle showing all files in the vault.
 
 Selected files are highlighted with an accent border. Use selection for batch copy, cut, or trash operations.
 
-### Copy, Cut & Paste
+### Copy, cut & paste
 
 | Key | Action |
 |-----|--------|
@@ -106,14 +105,14 @@ Selected files are highlighted with an accent border. Use selection for batch co
 | `dd` | Cut selected/current file(s) to clipboard (via action pane) |
 | `pp` | Paste files from clipboard to current directory |
 
-- Copied files remain in clipboard after paste
-- Cut files are removed from clipboard after paste (move operation)
+- Copied files stay in the clipboard after pasting
+- Cut files leave the clipboard after pasting (a move)
 - Cut files appear dimmed with strikethrough until pasted
 - Status bar shows clipboard contents (e.g., "Cut: 3" or "Copied: 2")
 
-### File Operations (Action Pane)
+### File operations (action pane)
 
-Press `d` to open the action pane with available operations:
+Press `d` to open the action pane:
 
 | Key | Action |
 |-----|--------|
@@ -123,11 +122,11 @@ Press `d` to open the action pane with available operations:
 | `m` | Clear all marks (with confirmation) |
 | `Esc` or `Space` | Close action pane |
 
-#### System Trash
+#### System trash
 
 Files go to the OS trash (Trash on Linux and macOS, Recycle Bin on Windows) and can be restored from there.
 
-### Undo Operations
+### Undo operations
 
 Press `u` to open the undo pane:
 
@@ -165,13 +164,13 @@ The current sort mode is displayed in the status bar. Folders are always sorted 
 
 The rename dialog pre-fills with the current name. For files, the name (without extension) is pre-selected for easy editing.
 
-### Command Console
+### Command console
 
 | Key | Action |
 |-----|--------|
 | `:` | Open command console (similar to Ranger/vim) |
 
-#### Available Commands
+#### Available commands
 
 | Command | Action |
 |---------|--------|
@@ -187,7 +186,7 @@ The rename dialog pre-fills with the current name. For files, the name (without 
 | `Esc` | Close any open panel/overlay and return to main view, or clear selection |
 | `Space` | Close overlays (help, marks, action/undo/sort panes) - does not work in fuzzy/filter modes |
 
-**Space Key Behavior:**
+**Space key behavior:**
 
 - In normal mode: Toggles selection on current file
 - In overlay panes (help `?`, marks `m`/`'`, action `d`, undo `u`, sort `o`): Closes the overlay
@@ -232,7 +231,7 @@ Press `?` at any time to display a centered help overlay showing all available k
   - Files: Rendered content (markdown rendered, images displayed, text shown)
   - Folders: List of contents
 
-### Visual Indicators
+### Visual indicators
 
 - **Selected item** - Highlighted with accent color
 - **Multi-selected items** - Left border accent indicator
@@ -240,7 +239,7 @@ Press `?` at any time to display a centered help overlay showing all available k
 - **Folders** - Show item count in parentheses
 - **Status bar** - Shows item count, position, selection count, clipboard status, and sort mode
 
-## Quick Reference Card
+## Quick reference card
 
 | Category | Keys | Action |
 |----------|------|--------|
@@ -309,15 +308,15 @@ OBSIDIAN_VAULT=~/path/to/vault npm run deploy   # build and copy into a vault
 
 ### 2.0.0
 
-- **'l' key behavior change**: The `l` key now **only navigates into folders** and no longer opens files. This makes navigation more predictable and consistent with Ranger.
-- **Open key**: Press `e` or `Enter` (↵) to **open files** in the editor. Both keys also work for navigating into folders.
-- **Arrow key support**: Full arrow key support added:
+- **`l` only enters folders**: The `l` key now navigates into folders and no longer opens files, which makes navigation more predictable and closer to Ranger.
+- **Open key**: `e` or `Enter` opens files in the editor. Both keys also enter folders.
+- **Arrow keys**: The arrow keys mirror the vim keys:
   - `↑` = `k` (move up)
   - `↓` = `j` (move down)
   - `←` = `h` (go to parent directory)
   - `→` = `l` (enter folder)
-- **Menu improvements**: Action, undo and sort panes show a "Press key or SPACE to cancel" hint. `Space` closes the help, marks, action, undo and sort overlays (not fuzzy finder, filter, rename, command console or confirm dialogs).
-- **Help overlay enhancement**: The help popup (`?`) has been enlarged for better readability with more comprehensive keybinding documentation.
+- **Pane hints and `Space` to close**: Action, undo and sort panes show a "Press key or SPACE to cancel" hint. `Space` closes the help, marks, action, undo and sort overlays (not the fuzzy finder, filter, rename, command console or confirm dialogs).
+- **Larger help overlay**: The `?` popup is bigger and easier to read, and documents more of the keybindings.
 - **System trash on every OS**: `d` then `t` moves files to the Trash or Recycle Bin through Obsidian, not only to the Linux freedesktop trash.
 
 ## License
