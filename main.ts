@@ -40,7 +40,7 @@ interface FuzzyMatch {
 }
 
 // Overlay types for stack-based management
-type Overlay = "deleteConfirm" | "clearMarksConfirm" | "command" | "rename" | "actionPane" | "undoPane" | "sortPane" | "fuzzy" | "filter" | "marks" | "help";
+type Overlay = "clearMarksConfirm" | "command" | "rename" | "actionPane" | "undoPane" | "sortPane" | "fuzzy" | "filter" | "marks" | "help";
 
 // Main Plugin
 export default class RangerPlugin extends Plugin {
@@ -72,7 +72,6 @@ class RangerModal extends Modal {
     private fuzzySelectedIndex: number = 0;
     private allFiles: FuzzyMatch[] = [];
     private fuzzyDebounceTimer: NodeJS.Timeout | null = null;
-    private deleteConfirmMode: boolean = false;
     private clearMarksConfirmMode: boolean = false;
     private currentRendererId: number = 0;
     private renderComponent: Component;
@@ -88,8 +87,6 @@ class RangerModal extends Modal {
     // Clipboard and selection state
     private clipboard: { mode: 'copy' | 'cut'; files: string[] } = { mode: 'copy', files: [] };
     private selectedPaths: Set<string> = new Set();
-    private visualMode: boolean = false;
-    private visualAnchor: number = -1;
 
     // Action pane (for 'd' key)
     private actionPaneMode: boolean = false;
@@ -127,7 +124,6 @@ class RangerModal extends Modal {
     private fuzzyInputEl: HTMLInputElement | null = null;
     private fuzzyResultsEl: HTMLElement | null = null;
     private statusBarEl: HTMLElement | null = null;
-    private confirmOverlayEl: HTMLElement | null = null;
     private clearMarksConfirmOverlayEl: HTMLElement | null = null;
 
     constructor(app: App) {
@@ -161,10 +157,6 @@ class RangerModal extends Modal {
         if (this.fuzzyOverlayEl) {
             this.fuzzyOverlayEl.remove();
             this.fuzzyOverlayEl = null;
-        }
-        if (this.confirmOverlayEl) {
-            this.confirmOverlayEl.remove();
-            this.confirmOverlayEl = null;
         }
         if (this.clearMarksConfirmOverlayEl) {
             this.clearMarksConfirmOverlayEl.remove();
@@ -208,7 +200,6 @@ class RangerModal extends Modal {
         this.fuzzyMode = false;
         this.filterMode = false;
         this.marksMode = null;
-        this.deleteConfirmMode = false;
         this.clearMarksConfirmMode = false;
         this.commandMode = false;
         this.renameMode = false;
@@ -216,7 +207,6 @@ class RangerModal extends Modal {
         this.undoPaneMode = false;
         this.sortPaneMode = false;
         this.helpPaneMode = false;
-        this.visualMode = false;
 
         // Reset input references
         this.fuzzyInputEl = null;
@@ -304,18 +294,11 @@ class RangerModal extends Modal {
     }
 
     private handleKeydown(e: KeyboardEvent) {
-        // CRITICAL: Fully suppress Escape to prevent Obsidian's modal close behavior
-        // We handle ALL Escape behavior ourselves - NEVER let it close the modal
+        // Escape is handled here so Obsidian's modal never closes on it; only q closes Ranger
         if (e.key === 'Escape') {
             e.preventDefault();
             e.stopImmediatePropagation();
             this.handleEscape();
-            return;
-        }
-
-        // Handle delete confirmation mode
-        if (this.deleteConfirmMode) {
-            this.handleDeleteConfirmKey(e);
             return;
         }
 
@@ -412,9 +395,6 @@ class RangerModal extends Modal {
         if (top) {
             // Close only the topmost overlay
             switch (top) {
-                case 'deleteConfirm':
-                    this.hideDeleteConfirmation();
-                    break;
                 case 'clearMarksConfirm':
                     this.hideClearMarksConfirmation();
                     break;
@@ -449,17 +429,11 @@ class RangerModal extends Modal {
             return;
         }
 
-        // No overlay open - handle "soft escape" behavior (visual mode / selection)
-        // but NEVER close the modal (only 'q' closes the modal)
-        if (this.visualMode) {
-            this.visualMode = false;
-            this.visualAnchor = -1;
-            this.render();
-        } else if (this.selectedPaths.size > 0) {
+        // With no overlay open, Esc clears the selection and never closes the modal
+        if (this.selectedPaths.size > 0) {
             this.selectedPaths.clear();
             this.render();
         }
-        // If nothing to clear, Escape just does nothing (modal stays open)
     }
 
     private handleNormalKey(e: KeyboardEvent) {
@@ -654,7 +628,7 @@ class RangerModal extends Modal {
         title.textContent = 'Action:';
 
         const actions = [
-            { key: 't', label: 'Move to System Trash' },
+            { key: 't', label: 'Move to system trash' },
             { key: 'd', label: 'Cut (move to clipboard)' },
             { key: 'm', label: 'Clear all marks' },
         ];
@@ -768,8 +742,6 @@ class RangerModal extends Modal {
                 // Undo selection - clear all selected paths
                 if (this.selectedPaths.size > 0) {
                     this.selectedPaths.clear();
-                    this.visualMode = false;
-                    this.visualAnchor = -1;
                     new Notice('Selection cleared');
                     this.render();
                 } else {
@@ -900,9 +872,9 @@ class RangerModal extends Modal {
 
         // Header
         const header = this.helpPaneEl.createDiv({ cls: 'ranger-help-cheatsheet-header' });
-        header.textContent = 'Keyboard Shortcuts';
+        header.textContent = 'Keyboard shortcuts';
         const closeHint = header.createSpan({ cls: 'ranger-help-cheatsheet-close' });
-        closeHint.textContent = '?, Space, or ESC to close';
+        closeHint.textContent = '?, Space, Esc or q to close';
 
         // Content grid (4 columns for ultra-compact layout)
         const grid = this.helpPaneEl.createDiv({ cls: 'ranger-help-cheatsheet-grid' });
@@ -923,7 +895,7 @@ class RangerModal extends Modal {
         this.addCheatSheetSection(grid, 'SEARCH', [
             ['/', 'Fuzzy'],
             ['f', 'Filter'],
-            ['zh', 'Hidden'],
+            ['zh', 'All files'],
         ]);
 
         // Selection
@@ -1079,8 +1051,6 @@ class RangerModal extends Modal {
             files: files.map(f => f.path)
         };
         this.selectedPaths.clear();
-        this.visualMode = false;
-        this.visualAnchor = -1;
 
         new Notice(`Copied ${files.length} item(s) to clipboard`);
         this.render();
@@ -1098,8 +1068,6 @@ class RangerModal extends Modal {
             files: files.map(f => f.path)
         };
         this.selectedPaths.clear();
-        this.visualMode = false;
-        this.visualAnchor = -1;
 
         new Notice(`Cut ${files.length} item(s) to clipboard`);
         this.render();
@@ -1139,8 +1107,7 @@ class RangerModal extends Modal {
             try {
                 if (this.clipboard.mode === 'copy') {
                     if (sourceFile instanceof TFile) {
-                        const content = await this.app.vault.read(sourceFile);
-                        await this.app.vault.create(newPath, content);
+                        await this.copyFile(sourceFile, newPath);
                     } else if (sourceFile instanceof TFolder) {
                         await this.copyFolderRecursive(sourceFile, newPath);
                     }
@@ -1167,7 +1134,14 @@ class RangerModal extends Modal {
         }
 
         this.loadItems();
+        this.buildFileCache();
         this.render();
+    }
+
+    // Byte copy so images and PDFs survive; vault.copy() needs Obsidian 1.8.7
+    private async copyFile(file: TFile, newPath: string) {
+        const data = await this.app.vault.readBinary(file);
+        await this.app.vault.createBinary(newPath, data);
     }
 
     private async copyFolderRecursive(folder: TFolder, newPath: string) {
@@ -1176,8 +1150,7 @@ class RangerModal extends Modal {
         for (const child of folder.children) {
             const childNewPath = `${newPath}/${child.name}`;
             if (child instanceof TFile) {
-                const content = await this.app.vault.read(child);
-                await this.app.vault.create(childNewPath, content);
+                await this.copyFile(child, childNewPath);
             } else if (child instanceof TFolder) {
                 await this.copyFolderRecursive(child, childNewPath);
             }
@@ -1216,22 +1189,6 @@ class RangerModal extends Modal {
         this.render();
     }
 
-    private updateVisualSelection() {
-        if (!this.visualMode || this.visualAnchor < 0) return;
-
-        const items = this.getDisplayItems();
-        const start = Math.min(this.visualAnchor, this.selectedIndex);
-        const end = Math.max(this.visualAnchor, this.selectedIndex);
-
-        // Clear and re-select range
-        this.selectedPaths.clear();
-        for (let i = start; i <= end; i++) {
-            if (i >= 0 && i < items.length) {
-                this.selectedPaths.add(items[i].path);
-            }
-        }
-    }
-
     // System trash methods
     private async executeSystemTrash() {
         const files = this.getFilesForOperation();
@@ -1256,8 +1213,6 @@ class RangerModal extends Modal {
 
         // Clear selection after operation
         this.selectedPaths.clear();
-        this.visualMode = false;
-        this.visualAnchor = -1;
 
         if (successCount > 0) {
             new Notice(`Moved ${successCount} item(s) to trash${errorCount > 0 ? `, ${errorCount} failed` : ''}`);
@@ -1266,6 +1221,7 @@ class RangerModal extends Modal {
         }
 
         this.loadItems();
+        this.buildFileCache();
         this.render();
     }
 
@@ -1326,19 +1282,6 @@ class RangerModal extends Modal {
             } else if (this.marksMode === 'jump') {
                 this.jumpToMark(key);
             }
-        }
-    }
-
-    private handleDeleteConfirmKey(e: KeyboardEvent) {
-        // Note: Escape is handled centrally in handleEscape()
-        if (e.key === 'n' || e.key === 'N') {
-            e.preventDefault();
-            e.stopPropagation();
-            this.hideDeleteConfirmation();
-        } else if (e.key === 'y' || e.key === 'Y' || e.key === 'Enter') {
-            e.preventDefault();
-            e.stopPropagation();
-            this.executeDelete();
         }
     }
 
@@ -1497,11 +1440,6 @@ class RangerModal extends Modal {
         const newIndex = this.selectedIndex + delta;
         if (newIndex >= 0 && newIndex < this.items.length) {
             this.selectedIndex = newIndex;
-
-            // Update visual selection if in visual mode
-            if (this.visualMode) {
-                this.updateVisualSelection();
-            }
 
             this.render();
         }
@@ -1897,14 +1835,6 @@ class RangerModal extends Modal {
             });
         }
 
-        // Visual mode indicator
-        if (this.visualMode) {
-            leftEl.createSpan({
-                cls: 'ranger-visual-indicator',
-                text: 'VISUAL',
-            });
-        }
-
         // Clipboard indicator
         if (this.clipboard.files.length > 0) {
             const clipboardText = this.clipboard.mode === 'cut'
@@ -1932,7 +1862,7 @@ class RangerModal extends Modal {
         if (!this.showAllFiles) {
             rightEl.createSpan({
                 cls: 'ranger-visibility-indicator',
-                text: 'Filtered (.md, .png, .jpg, .pdf)',
+                text: `Filtered (${ALLOWED_EXTENSIONS.join(', ')})`,
             });
         } else {
             rightEl.createSpan({
@@ -2104,6 +2034,11 @@ class RangerModal extends Modal {
                     }
                     if (queryIdx === query.length) {
                         score += 30;
+                    }
+
+                    // Keep only substring or full in-order matches, not stray shared letters
+                    if (!item.pathLower.includes(query) && queryIdx < query.length) {
+                        score = 0;
                     }
 
                     return { ...item, score };
@@ -2331,81 +2266,6 @@ class RangerModal extends Modal {
             const tempPath = this.currentPath;
             this.navigateTo(this.previousPath);
             this.previousPath = tempPath;
-        }
-    }
-
-    // Delete functionality
-    private showDeleteConfirmation() {
-        const selectedItem = this.items[this.selectedIndex];
-        if (!selectedItem) return;
-
-        this.deleteConfirmMode = true;
-        this.pushOverlay('deleteConfirm');
-
-        this.confirmOverlayEl = this.contentEl.createDiv({
-            cls: 'ranger-confirm-overlay',
-        });
-
-        const dialog = this.confirmOverlayEl.createDiv({
-            cls: 'ranger-confirm-dialog',
-        });
-
-        dialog.createDiv({
-            cls: 'ranger-confirm-title',
-            text: selectedItem.isFolder ? 'Delete Folder' : 'Delete File',
-        });
-
-        dialog.createDiv({
-            cls: 'ranger-confirm-message',
-            text: `Are you sure you want to delete "${selectedItem.name}"?${selectedItem.isFolder ? ' This will delete all contents!' : ''
-                }`,
-        });
-
-        const buttonsEl = dialog.createDiv({ cls: 'ranger-confirm-buttons' });
-
-        const cancelBtn = buttonsEl.createEl('button', {
-            cls: 'ranger-confirm-button ranger-confirm-button-cancel',
-            text: 'Cancel (n/Esc)',
-        });
-        cancelBtn.addEventListener('click', () => this.hideDeleteConfirmation());
-
-        const deleteBtn = buttonsEl.createEl('button', {
-            cls: 'ranger-confirm-button ranger-confirm-button-delete',
-            text: 'Delete (y/Enter)',
-        });
-        deleteBtn.addEventListener('click', () => this.executeDelete());
-    }
-
-    private hideDeleteConfirmation() {
-        this.deleteConfirmMode = false;
-        this.removeOverlay('deleteConfirm');
-        if (this.confirmOverlayEl) {
-            this.confirmOverlayEl.remove();
-            this.confirmOverlayEl = null;
-        }
-        this.contentEl.focus();
-    }
-
-    private async executeDelete() {
-        const selectedItem = this.items[this.selectedIndex];
-        if (!selectedItem) {
-            this.hideDeleteConfirmation();
-            return;
-        }
-
-        try {
-            await this.app.vault.trash(selectedItem.file, false);  // Use Obsidian's .trash folder
-            new Notice(`Deleted: ${selectedItem.name}`);
-
-            this.hideDeleteConfirmation();
-            this.loadItems();
-            this.render();
-
-            // Rebuild file cache for fuzzy finder
-            this.buildFileCache();
-        } catch (error) {
-            new Notice(`Failed to delete: ${error}`);
-            this.hideDeleteConfirmation();
         }
     }
 
