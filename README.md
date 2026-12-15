@@ -1,27 +1,59 @@
 # Obsidian Ranger
 
+Desktop only. Install it from the [releases page](https://github.com/marek-ryan/Obsidian-ranger/releases/latest).
+
 A Ranger-like file explorer for Obsidian with a three-column layout and vim keybindings.
 
 <img width="2540" height="1384" alt="Ranger with a markdown preview and the marks panel open" src="https://github.com/user-attachments/assets/34c81d45-86ae-4a94-b261-aaf53be73b4e" />
 
 ## Features
 
-- **Three-column layout** - Parent directory, current directory and a preview pane, Miller-columns style
-- **Vim-style navigation** - `h`, `j`, `k`, `l`, `gg` and `G`, plus the arrow keys
-- **Fuzzy finder** - Jump to any file or folder in the vault by typing part of its name or path, with name matches ranked first
-- **Directory marks** - Bookmark a folder with `m` plus a letter and jump back with `'`, kept across sessions
-- **File filtering** - Narrow the current directory as you type, or toggle between common file types and all files
-- **Markdown preview** - Rendered markdown and images in the right-hand column
-- **File operations** - Create, copy, cut, paste, rename and delete files and folders
-- **Multi-file selection** - Copy, cut or trash a whole selection in one go
-- **Sorting** - By name, date added, date modified or size
-- **System trash** - Deleted files go to the OS trash, so they can be restored
+- **Three-column layout**: parent folder, current folder and a preview pane, Miller-columns style
+- **Vim-style navigation**: `h`, `j`, `k`, `l`, `gg` and `G`, plus the arrow keys
+- **Fuzzy finder**: jump to any file or folder in the vault by typing part of its name or path; name matches rank above path matches
+- **Directory marks**: bookmark a folder with `m` plus a letter and jump back with `'`, kept across sessions
+- **File filtering**: narrow the current folder as you type, or toggle between common file types and all files
+- **Markdown preview**: rendered markdown and images in the right-hand column
+- **File operations**: create, copy, cut, paste, rename and delete files and folders
+- **Multi-file selection**: copy, cut or trash a whole selection in one go
+- **Sorting**: by name, date added, date modified or size
+- **System trash**: deleted files go to the OS trash, so they can be restored
+
+## Installation
+
+1. Download `main.js`, `manifest.json` and `styles.css` from the [latest release](https://github.com/marek-ryan/Obsidian-ranger/releases/latest)
+2. Put them in `<vault>/.obsidian/plugins/obsidian-ranger/`
+3. Reload Obsidian, turn on community plugins if needed, and enable "Ranger" in Settings > Community plugins
 
 ## Opening Ranger
 
 Use the command palette (`Ctrl/Cmd + P`) and search for **"Ranger: Open file explorer"**.
 
 You can also assign a custom hotkey in Obsidian Settings > Hotkeys.
+
+## Quick reference
+
+| Keys | Action |
+|------|--------|
+| `j` `k` or `↓` `↑` | Move down, up |
+| `h` or `←` | Parent folder |
+| `l` or `→` | Enter folder |
+| `e` or `Enter` | Open file or folder |
+| `gg`, `G`, `gh` | First item, last item, vault root |
+| `/` | Fuzzy finder |
+| `f` | Filter current folder |
+| `m` + letter, `'` + letter | Set mark, jump to mark |
+| `Space`, `v` | Toggle selection, select all |
+| `yy`, `dd`, `pp` | Copy, cut, paste |
+| `dt` | Move to system trash |
+| `F2` | Rename |
+| `:touch`, `:mkdir` | New file, new folder |
+| `o`, `u` | Sort pane, undo pane |
+| `zh` | Show or hide all file types |
+| `?`, `q` | Help overlay, close Ranger |
+| `Space`, `Esc` | Close overlays |
+
+The full key list with every pane follows below.
 
 ## Keybindings
 
@@ -43,7 +75,7 @@ You can also assign a custom hotkey in Obsidian Settings > Hotkeys.
 | Key | Action |
 |-----|--------|
 | `f` | Filter current directory (type to filter, `Enter`/`Esc` to exit) |
-| `/` | Open fuzzy finder (search entire vault for files and folders) |
+| `/` | Open fuzzy finder (search the whole vault for files and folders) |
 
 #### Fuzzy finder controls
 
@@ -56,20 +88,19 @@ You can also assign a custom hotkey in Obsidian Settings > Hotkeys.
 
 The fuzzy finder searches both files and folders in your vault. When you select:
 
-- **A file**: It opens in the editor and closes the Ranger modal
-- **A folder**: It navigates to that folder in the Ranger view (modal stays open)
-<img width="2540" height="1384" alt="Fuzzy finder searching the vault" src="https://github.com/user-attachments/assets/881e8acc-70be-4a52-a5fa-3f772fbbc7a5" />
+- **A file**: it opens in the editor and closes the Ranger modal
+- **A folder**: it navigates to that folder in the Ranger view (modal stays open)
 
+<img width="2540" height="1384" alt="Fuzzy finder searching the vault" src="https://github.com/user-attachments/assets/881e8acc-70be-4a52-a5fa-3f772fbbc7a5" />
 
 ### Marks (bookmarks)
 
 | Key | Action |
 |-----|--------|
-| `m` + `[a-z]` | Set mark at current directory (e.g., `ma` sets mark 'a') |
-| `'` + `[a-z]` | Jump to mark (e.g., `'a` jumps to mark 'a') |
+| `m` + `[a-z]` | Set mark at current directory (for example `ma` sets mark `a`) |
+| `'` + `[a-z]` | Jump to mark (for example `'a` jumps to mark `a`) |
 | `''` | Jump to previous directory |
 | `Esc` or `Space` | Close marks panel (when open) |
-
 
 When you press `m` or `'`, a marks panel appears at the bottom showing:
 
@@ -93,9 +124,9 @@ Press `zh` to toggle showing all files in the vault.
 | Key | Action |
 |-----|--------|
 | `Space` | Toggle selection on current file and move down |
-| `v` | Select all files in current directory |
+| `v` | Select all items in the current directory |
 
-Selected files are highlighted with an accent border. Use selection for batch copy, cut, or trash operations.
+Selected items get an accent border. Use a selection to copy, cut or trash several items at once.
 
 ### Copy, cut & paste
 
@@ -108,7 +139,7 @@ Selected files are highlighted with an accent border. Use selection for batch co
 - Copied files stay in the clipboard after pasting
 - Cut files leave the clipboard after pasting (a move)
 - Cut files appear dimmed with strikethrough until pasted
-- Status bar shows clipboard contents (e.g., "Cut: 3" or "Copied: 2")
+- Status bar shows clipboard contents, for example "Cut: 3" or "Copied: 2"
 
 ### File operations (action pane)
 
@@ -116,7 +147,6 @@ Press `d` to open the action pane:
 
 | Key | Action |
 |-----|--------|
-| `d` | Open action pane |
 | `t` | Move to system trash |
 | `d` | Cut file(s) to clipboard |
 | `m` | Clear all marks (with confirmation) |
@@ -150,7 +180,7 @@ Press `o` to open the sort pane:
 | `s` | Sort by file size (largest first) |
 | `Esc` or `Space` | Close sort pane |
 
-The current sort mode is displayed in the status bar. Folders are always sorted first, then files according to the selected sort mode.
+The status bar shows the current sort mode. Folders always come first, then files in the selected order.
 
 <img width="2540" height="1384" alt="Vault root in the three-column view, sorted by name" src="https://github.com/user-attachments/assets/d7c5a8fb-3e7d-414f-bd82-bb848cfb7b87" />
 
@@ -162,13 +192,13 @@ The current sort mode is displayed in the status bar. Folders are always sorted 
 | `Enter` | Confirm rename |
 | `Esc` | Cancel rename |
 
-The rename dialog pre-fills with the current name. For files, the name (without extension) is pre-selected for easy editing.
+The rename dialog pre-fills the current name. For files, the name without the extension is pre-selected.
 
 ### Command console
 
 | Key | Action |
 |-----|--------|
-| `:` | Open command console (similar to Ranger/vim) |
+| `:` | Open command console (as in Ranger and vim) |
 
 #### Available commands
 
@@ -184,7 +214,7 @@ The rename dialog pre-fills with the current name. For files, the name (without 
 | `?` | Show keyboard shortcuts help overlay |
 | `q` | Close Ranger |
 | `Esc` | Close any open panel/overlay and return to main view, or clear selection |
-| `Space` | Close overlays (help, marks, action/undo/sort panes) - does not work in fuzzy/filter modes |
+| `Space` | Close overlays (help, marks, action, undo and sort panes), not in fuzzy or filter mode |
 
 **Space key behavior:**
 
@@ -198,7 +228,7 @@ The rename dialog pre-fills with the current name. For files, the name (without 
 |-----|--------|
 | `?` | Toggle keyboard shortcuts help overlay |
 
-Press `?` at any time to display a centered help overlay showing all available keyboard shortcuts organized by category. The overlay can be closed by pressing `?`, `Space`, `Esc`, or `q`.
+Press `?` at any time for a centered help overlay with the keyboard shortcuts grouped by category. Close it with `?`, `Space`, `Esc` or `q`.
 
 <img width="2540" height="1384" alt="Help overlay listing all keybindings" src="https://github.com/user-attachments/assets/1cee20a2-c44a-4a11-bd4a-4df50e25865a" />
 
@@ -208,7 +238,7 @@ Press `?` at any time to display a centered help overlay showing all available k
 ┌─────────────────────────────────────────────────────────────┐
 │ Breadcrumb: / > folder > subfolder                          │
 ├─────────────────────────────────────────────────────────────┤
-│ Parent Dir  │ Current Dir     │ Preview                     │
+│ Parent dir  │ Current dir     │ Preview                     │
 │             │                 │                             │
 │ folder1     │ > file1.md      │ # File Content              │
 │ folder2     │   file2.md      │                             │
@@ -216,71 +246,34 @@ Press `?` at any time to display a centered help overlay showing all available k
 │ folder4     │   image.png     │ the selected file...        │
 │             │                 │                             │
 ├─────────────────────────────────────────────────────────────┤
-│ Status: 15 items | 3/15 | [2 selected] | Cut: 1 | Sort: name│
+│ Status: 15 items | 3/15 | [2 selected] | Cut: 1 | Sort: Name│
 ├─────────────────────────────────────────────────────────────┤
-│ Marks/Sort/Undo Panel: (context-sensitive, shown when       │
+│ Marks, sort or undo panel (context-sensitive, shown when    │
 │ m, ', o, u, or d is pressed)                                │
 └─────────────────────────────────────────────────────────────┘
 ```
 
 ### Columns
 
-- **Left column (25%)** - Parent directory contents, highlights current folder. When at root, shows the vault name as the root indicator.
-- **Middle column (30%)** - Current directory contents with selection
-- **Right column (45%)** - Preview of selected item:
-  - Files: Rendered content (markdown rendered, images displayed, text shown)
-  - Folders: List of contents
+- **Left column (25%)**: parent directory contents, with the current folder highlighted. At the vault root it shows the vault name.
+- **Middle column (30%)**: current directory contents with selection
+- **Right column (45%)**: preview of the selected item
+  - Files: rendered markdown, images and plain text (PDFs show a placeholder)
+  - Folders: list of contents
 
 ### Visual indicators
 
-- **Selected item** - Highlighted with accent color
-- **Multi-selected items** - Left border accent indicator
-- **Cut files** - Dimmed with strikethrough
-- **Folders** - Show item count in parentheses
-- **Status bar** - Shows item count, position, selection count, clipboard status, and sort mode
-
-## Quick reference card
-
-| Category | Keys | Action |
-|----------|------|--------|
-| **Move** | `j`/`k` or `↓`/`↑` | Down/Up |
-| **Move** | `h`/`←` | Parent |
-| **Move** | `l`/`→` | Enter folder |
-| **Move** | `e`/`Enter` | Open file/folder |
-| **Move** | `gg`/`G` | First/Last |
-| **Search** | `/` | Fuzzy find |
-| **Filter** | `f` | Filter directory |
-| **Marks** | `m[a-z]` | Set mark |
-| **Marks** | `'[a-z]` | Jump to mark |
-| **Select** | `Space` | Toggle selection |
-| **Select** | `v` | Select all |
-| **Copy** | `yy` | Copy to clipboard |
-| **Cut** | `d` → `d` | Cut to clipboard |
-| **Paste** | `pp` | Paste from clipboard |
-| **Trash** | `d` → `t` | Move to system trash |
-| **Rename** | `F2` | Rename file/folder |
-| **Sort** | `o[a/c/b/s]` | Change sort order |
-| **Undo** | `u[v/d]` | Undo selection/cut |
-| **Create** | `:touch` | New file |
-| **Create** | `:mkdir` | New folder |
-| **Help** | `?` | Show shortcuts |
-| **Toggle** | `zh` | Show/hide all files |
-| **Exit** | `q` | Close Ranger |
-| **Close Panes** | `Space` | Close overlays |
+- **Selected item**: highlighted with the accent color
+- **Multi-selected items**: accent border on the left
+- **Cut files**: dimmed with strikethrough
+- **Folders**: item count in parentheses
+- **Status bar**: item count, position, selection count, clipboard status, sort mode and file filter
 
 ## Performance
 
-- **Fuzzy search** - Debounced input (150ms) with pre-computed lowercase caching
-- **Large files** - Files over 5MB show "File too large to preview" instead of loading
-- **Race conditions** - Async rendering tracked to prevent stale previews
-
-## Installation
-
-1. Download `main.js`, `manifest.json` and `styles.css` from the [latest release](https://github.com/marek-ryan/Obsidian-ranger/releases/latest)
-2. Put them in `<vault>/.obsidian/plugins/obsidian-ranger/`
-3. Reload Obsidian, turn on community plugins if needed, and enable "Ranger" in Settings > Community plugins
-
-Desktop only.
+- **Fuzzy search**: input debounced by 150 ms, with lowercase names and paths cached up front
+- **Large files**: files over 5 MB show "File too large to preview" instead of loading
+- **Race conditions**: each async preview render is tracked, so a stale preview never replaces a newer one
 
 ## Development
 
@@ -296,15 +289,23 @@ OBSIDIAN_VAULT=~/path/to/vault npm run deploy   # build and copy into a vault
 | File | Description |
 |------|-------------|
 | `main.ts` | Plugin source code |
-| `main.js` | Compiled plugin (generated) |
 | `manifest.json` | Plugin metadata |
 | `styles.css` | UI styling |
-| `package.json` | NPM dependencies |
+| `package.json` | Build scripts and dev dependencies |
 | `tsconfig.json` | TypeScript configuration |
 | `esbuild.config.mjs` | Build configuration |
 | `deploy.mjs` | Copies the build into a vault |
 
+`main.js` is the build output. It is not tracked in the repo and ships as a release asset.
+
 ## Changelog
+
+### 2.0.1
+
+- **Binary copy**: `yy` then `pp` copies images, PDFs and other binary files byte for byte. Before, they were read as text and the copy came out corrupted.
+- **Tighter fuzzy finder**: results must contain the query or match all its letters in order, so a search no longer lists every item that shares one letter with it.
+- **Fresh search results**: the fuzzy finder sees pasted files and drops trashed ones without reopening Ranger.
+- **Help overlay**: `:touch` and `:mkdir` show in full, and the header lists `q` as a close key.
 
 ### 2.0.0
 
