@@ -1,8 +1,8 @@
 # Obsidian Ranger
 
-Desktop only. Install it from the [releases page](https://github.com/marek-ryan/Obsidian-ranger/releases/latest).
-
 A Ranger-like file explorer for Obsidian with a three-column layout and vim keybindings.
+
+Desktop only. Install it from the [releases page](https://github.com/marek-ryan/Obsidian-ranger/releases/latest).
 
 <img width="2540" height="1384" alt="Ranger with a markdown preview and the marks panel open" src="https://github.com/user-attachments/assets/34c81d45-86ae-4a94-b261-aaf53be73b4e" />
 
@@ -10,11 +10,11 @@ A Ranger-like file explorer for Obsidian with a three-column layout and vim keyb
 
 - **Three-column layout**: parent folder, current folder and a preview pane, Miller-columns style
 - **Vim-style navigation**: `h`, `j`, `k`, `l`, `gg` and `G`, plus the arrow keys
-- **Fuzzy finder**: jump to any file or folder in the vault by typing part of its name or path; name matches rank above path matches
+- **Fuzzy finder**: jump to any file or folder in the vault by typing part of its name or path
 - **Directory marks**: bookmark a folder with `m` plus a letter and jump back with `'`, kept across sessions
 - **File filtering**: narrow the current folder as you type, or toggle between common file types and all files
 - **Markdown preview**: rendered markdown and images in the right-hand column
-- **File operations**: create, copy, cut, paste, rename and delete files and folders
+- **File operations**: create, copy, cut, paste, rename and trash files and folders
 - **Multi-file selection**: copy, cut or trash a whole selection in one go
 - **Sorting**: by name, date added, date modified or size
 - **System trash**: deleted files go to the OS trash, so they can be restored
@@ -27,33 +27,7 @@ A Ranger-like file explorer for Obsidian with a three-column layout and vim keyb
 
 ## Opening Ranger
 
-Use the command palette (`Ctrl/Cmd + P`) and search for **"Ranger: Open file explorer"**.
-
-You can also assign a custom hotkey in Obsidian Settings > Hotkeys.
-
-## Quick reference
-
-| Keys | Action |
-|------|--------|
-| `j` `k` or `↓` `↑` | Move down, up |
-| `h` or `←` | Parent folder |
-| `l` or `→` | Enter folder |
-| `e` or `Enter` | Open file or folder |
-| `gg`, `G`, `gh` | First item, last item, vault root |
-| `/` | Fuzzy finder |
-| `f` | Filter current folder |
-| `m` + letter, `'` + letter | Set mark, jump to mark |
-| `Space`, `v` | Toggle selection, select all |
-| `yy`, `dd`, `pp` | Copy, cut, paste |
-| `dt` | Move to system trash |
-| `F2` | Rename |
-| `:touch`, `:mkdir` | New file, new folder |
-| `o`, `u` | Sort pane, undo pane |
-| `zh` | Show or hide all file types |
-| `?`, `q` | Help overlay, close Ranger |
-| `Space`, `Esc` | Close overlays |
-
-The full key list with every pane follows below.
+Use the command palette (`Ctrl/Cmd + P`) and search for **"Ranger: Open file explorer"**, or assign a hotkey in Obsidian Settings > Hotkeys.
 
 ## Keybindings
 
@@ -86,10 +60,7 @@ The full key list with every pane follows below.
 | `↓` / `Ctrl+n` / `Ctrl+j` | Move selection down |
 | `↑` / `Ctrl+p` / `Ctrl+k` | Move selection up |
 
-The fuzzy finder searches both files and folders in your vault. When you select:
-
-- **A file**: it opens in the editor and closes the Ranger modal
-- **A folder**: it navigates to that folder in the Ranger view (modal stays open)
+Picking a file opens it in the editor and closes Ranger. Picking a folder jumps to it and Ranger stays open.
 
 <img width="2540" height="1384" alt="Fuzzy finder searching the vault" src="https://github.com/user-attachments/assets/881e8acc-70be-4a52-a5fa-3f772fbbc7a5" />
 
@@ -102,12 +73,7 @@ The fuzzy finder searches both files and folders in your vault. When you select:
 | `''` | Jump to previous directory |
 | `Esc` or `Space` | Close marks panel (when open) |
 
-When you press `m` or `'`, a marks panel appears at the bottom showing:
-
-- All your saved marks with their paths
-- The special `''` mark for the previous directory
-
-The panel resizes to fit the number of marks, and marks persist across sessions in localStorage.
+Pressing `m` or `'` opens a panel at the bottom with your saved marks, their paths and the `''` mark for the previous directory. Marks are kept across sessions in localStorage.
 
 ### File visibility
 
@@ -115,9 +81,7 @@ The panel resizes to fit the number of marks, and marks persist across sessions 
 |-----|--------|
 | `zh` | Toggle file visibility filter |
 
-By default, only common file types are shown: `.md`, `.png`, `.jpg`, `.jpeg` and `.pdf`.
-
-Press `zh` to toggle showing all files in the vault.
+By default only `.md`, `.png`, `.jpg`, `.jpeg` and `.pdf` files are shown. `zh` switches to all files in the vault and back.
 
 ### File selection
 
@@ -152,9 +116,7 @@ Press `d` to open the action pane:
 | `m` | Clear all marks (with confirmation) |
 | `Esc` or `Space` | Close action pane |
 
-#### System trash
-
-Files go to the OS trash (Trash on Linux and macOS, Recycle Bin on Windows) and can be restored from there.
+Trashed files go to the OS trash (Trash on Linux and macOS, Recycle Bin on Windows) and can be restored from there.
 
 ### Undo operations
 
@@ -216,19 +178,9 @@ The rename dialog pre-fills the current name. For files, the name without the ex
 | `Esc` | Close any open panel/overlay and return to main view, or clear selection |
 | `Space` | Close overlays (help, marks, action, undo and sort panes), not in fuzzy or filter mode |
 
-**Space key behavior:**
-
-- In normal mode: Toggles selection on current file
-- In overlay panes (help `?`, marks `m`/`'`, action `d`, undo `u`, sort `o`): Closes the overlay
-- In fuzzy finder `/` and filter `f`: Space is used for typing (does not close)
-
 ### Help
 
-| Key | Action |
-|-----|--------|
-| `?` | Toggle keyboard shortcuts help overlay |
-
-Press `?` at any time for a centered help overlay with the keyboard shortcuts grouped by category. Close it with `?`, `Space`, `Esc` or `q`.
+`?` opens a help overlay with the shortcuts grouped by category. Close it with `?`, `Space`, `Esc` or `q`.
 
 <img width="2540" height="1384" alt="Help overlay listing all keybindings" src="https://github.com/user-attachments/assets/1cee20a2-c44a-4a11-bd4a-4df50e25865a" />
 
@@ -258,22 +210,14 @@ Press `?` at any time for a centered help overlay with the keyboard shortcuts gr
 - **Left column (25%)**: parent directory contents, with the current folder highlighted. At the vault root it shows the vault name.
 - **Middle column (30%)**: current directory contents with selection
 - **Right column (45%)**: preview of the selected item
-  - Files: rendered markdown, images and plain text (PDFs show a placeholder)
+  - Files: rendered markdown, images and plain text (PDFs show a placeholder, files over 5 MB show "File too large to preview")
   - Folders: list of contents
 
 ### Visual indicators
 
 - **Selected item**: highlighted with the accent color
-- **Multi-selected items**: accent border on the left
-- **Cut files**: dimmed with strikethrough
 - **Folders**: item count in parentheses
 - **Status bar**: item count, position, selection count, clipboard status, sort mode and file filter
-
-## Performance
-
-- **Fuzzy search**: input debounced by 150 ms, with lowercase names and paths cached up front
-- **Large files**: files over 5 MB show "File too large to preview" instead of loading
-- **Race conditions**: each async preview render is tracked, so a stale preview never replaces a newer one
 
 ## Development
 
@@ -283,18 +227,6 @@ npm run dev       # watch mode
 npm run build     # type-check and production build
 OBSIDIAN_VAULT=~/path/to/vault npm run deploy   # build and copy into a vault
 ```
-
-## Files
-
-| File | Description |
-|------|-------------|
-| `main.ts` | Plugin source code |
-| `manifest.json` | Plugin metadata |
-| `styles.css` | UI styling |
-| `package.json` | Build scripts and dev dependencies |
-| `tsconfig.json` | TypeScript configuration |
-| `esbuild.config.mjs` | Build configuration |
-| `deploy.mjs` | Copies the build into a vault |
 
 `main.js` is the build output. It is not tracked in the repo and ships as a release asset.
 
@@ -309,15 +241,11 @@ OBSIDIAN_VAULT=~/path/to/vault npm run deploy   # build and copy into a vault
 
 ### 2.0.0
 
-- **`l` only enters folders**: The `l` key now navigates into folders and no longer opens files, which makes navigation more predictable and closer to Ranger.
+- **`l` only enters folders**: `l` no longer opens files, which is closer to Ranger.
 - **Open key**: `e` or `Enter` opens files in the editor. Both keys also enter folders.
-- **Arrow keys**: The arrow keys mirror the vim keys:
-  - `↑` = `k` (move up)
-  - `↓` = `j` (move down)
-  - `←` = `h` (go to parent directory)
-  - `→` = `l` (enter folder)
+- **Arrow keys**: `↑` `↓` `←` `→` mirror `k` `j` `h` `l`.
 - **Pane hints and `Space` to close**: Action, undo and sort panes show a "Press key or SPACE to cancel" hint. `Space` closes the help, marks, action, undo and sort overlays (not the fuzzy finder, filter, rename, command console or confirm dialogs).
-- **Larger help overlay**: The `?` popup is bigger and easier to read, and documents more of the keybindings.
+- **Larger help overlay**: the `?` popup is bigger and lists more of the keybindings.
 - **System trash on every OS**: `d` then `t` moves files to the Trash or Recycle Bin through Obsidian, not only to the Linux freedesktop trash.
 
 ## License
